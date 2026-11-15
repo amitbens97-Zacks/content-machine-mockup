@@ -186,7 +186,7 @@
       // makes the browser always fetch the current modules.
       (function () {
         var v = Date.now(), imports = {};
-        ['art', 'components', 'content', 'data', 'devnotes', 'home', 'lib', 'main', 'publish', 'reel', 'state', 'step', 'ui', 'viewswitch'].forEach(function (m) {
+        ['art', 'components', 'content', 'data', 'devnotes', 'home', 'explain', 'lib', 'main', 'publish', 'reel', 'state', 'step', 'ui', 'viewswitch'].forEach(function (m) {
           var url = new URL('./src/' + m + '.js', location.href).href;
           imports[url] = url + '?v=' + v;
         });

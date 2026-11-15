@@ -11,6 +11,7 @@ import { STEP, ITEM_SCREENS, SCREEN_NAME, START_PLAN, NEXT_PLANS, MAX_WEEKS, flo
 import { loadState, saveState, freshState } from './state.js';
 import { Opening, ChannelScreen, LookScreen, TopicsScreen, ItemScreen, FlyerScreen, Done, itemState } from './step.js';
 import { WeekScreen, GrowthSheet, ConfirmAll, targetsOf } from './publish.js';
+import { ExplainButton, SharkTalk, explainOf } from './explain.js';
 import { Home } from './home.js';
 import { DevPanel } from './devnotes.js';
 import { EMBED, IS_PHONE, readView, saveView, writeHandoff, takeHandoff, applyPhoneViewport, ViewToggle, PhonePreview } from './viewswitch.js';
@@ -31,12 +32,13 @@ const SHARK_LINE = {
   opening: 'כל מה שבנית עד עכשיו נכנס לכאן: הכאבים של הלקוחות, המסר וההצעה. מכאן זה הופך לתוכן.',
   channel: 'עדיף ערוץ אחד או שניים שמפרסמים בהם כל שבוע, מחמישה שמפרסמים בהם פעם בחודש.',
   look: 'בחרתי מראש את התבנית שנבנתה לטיפול רגשי. אפשר להחליף, וכל התוכן מתעדכן.',
-  topics: 'כל נושא כאן בא מכאב שכתבת בתיק הלקוח. אם משהו לא יושב לך, "רעיון אחר".',
-  item1: g('כדאי לקרוא כל פוסט פעם אחת בקול. אם זה לא נשמע כמוך, תבקש ממני לשנות.', 'כדאי לקרוא כל פוסט פעם אחת בקול. אם זה לא נשמע כמוך, תבקשי ממני לשנות.'),
-  item2: 'בקרוסלה כל שקופית היא רעיון אחד. אם שדה עובר את המגבלה, אני מקצר.',
-  item3: 'לא חייבים לצלם עכשיו. "אצלם אחר כך" שם תזכורת ביומן, עם התסריט.',
+  topics: 'שניים לערך ואחד להצעה, כל אחד מכאב שכתבת בתיק הלקוח. אם משהו לא יושב לך, "רעיון אחר".',
+  // The item screens speak by the item's format (post, carousel, reel), not by its number.
+  post: g('כדאי לקרוא כל פוסט פעם אחת בקול. אם זה לא נשמע כמוך, תבקש ממני לשנות.', 'כדאי לקרוא כל פוסט פעם אחת בקול. אם זה לא נשמע כמוך, תבקשי ממני לשנות.'),
+  carousel: 'בקרוסלה כל שקופית היא רעיון אחד. אם שדה עובר את המגבלה, אני מקצר.',
+  reel: 'לא חייבים לצלם עכשיו. "אצלם אחר כך" שם תזכורת ביומן, עם התסריט.',
   flyer: 'הפלייר הזה ילך איתך לשלב 11, לפנייה החמה. אז כדאי שהוא יהיה בדיוק כמו שצריך.',
-  week: 'הפוסט של ההצעה יוצא ביום חמישי בערב. זה הזמן שבו הכי הרבה אנשים פנויים לקרוא.',
+  week: 'קודם שני פריטים של ערך, ואז ההצעה, ביום חמישי בערב. מי שכבר קיבל ממך, פתוח יותר לשמוע.',
   home: 'השלב הבא שלך מחכה: מכונת התוכן.',
 };
 const SHARK_WEEK = {
@@ -55,6 +57,13 @@ function App({ view: shellView, onViewChange }) {
   const [unread, setUnread] = useState(true);
   const [maxPart, setMaxPart] = useState(0);
   const [confirm, setConfirm] = useState(false);
+  const [explain, setExplain] = useState({ screen: null, n: 0 }); // "הסבר מהכריש" opened the note on this screen
+  const screenRef = useRef(null);
+  useEffect(() => {
+    const open = () => setExplain((x) => ({ screen: screenRef.current, n: x.n + 1 }));
+    window.addEventListener('fb:explain', open);
+    return () => window.removeEventListener('fb:explain', open);
+  }, []);
   const timers = useRef({});
   const phoneLayout = EMBED || window.innerWidth < 768;
   setWeekNo(state.cfg.week);
@@ -209,6 +218,9 @@ function App({ view: shellView, onViewChange }) {
     if (s in flow.partOf && flow.partOf[s] > maxPart) setMaxPart(flow.partOf[s]);
   };
   const itemN = ITEM_SCREENS.indexOf(screen);
+  screenRef.current = screen;
+  const format = itemN >= 0 ? cfg.plan[itemN].format : null;
+  const ex = explainOf(screen, { format, weekMode });
   const allInCal = cfg.plan.every((i) => ['scheduled', 'manual', 'posted'].includes(cfg.sched[i.id]?.status));
   const failed = cfg.plan.some((i) => cfg.sched[i.id]?.status === 'failed');
   const reason =
@@ -257,7 +269,7 @@ function App({ view: shellView, onViewChange }) {
   const top = html`<${TopBar}
     step=${weekMode ? { ...STEP, name: `${STEP.name} · שבוע ${cfg.week}` } : STEP}
     progress=${screen === 'opening' || settings ? null : html`<${Progress} parts=${flow.parts} current=${part} maxReached=${Math.max(maxPart, part)} done=${screen === 'done'} onJump=${(i) => toScreen(firstOfPart(i))} fill=${itemN >= 0 && cfg.generated ? Math.round(((itemN + 1) / 4) * 100) : 55} />`}
-    tools=${html`${screen !== 'done' && !weekMode && html`<button type="button" class="fb-home cursor-pointer whitespace-nowrap max-md:hidden" onClick=${() => (notify('דילגת על השלב. הוא נשאר פתוח במפה, ואפשר לחזור בדיוק לכאן', 'skip-forward'), go({ view: 'home' }))}><${Icon} name="skip-forward" size=${16} />דילוג על השלב</button>`}${!EMBED && html`<${ViewToggle} view=${shellView} onChange=${onViewChange} class="max-md:hidden" />`}${devBtn}`}
+    tools=${html`${screen !== 'done' && !weekMode && html`<button type="button" class="fb-home cursor-pointer whitespace-nowrap max-md:hidden" onClick=${() => (notify('דילגת על השלב. הוא נשאר פתוח במפה, ואפשר לחזור בדיוק לכאן', 'skip-forward'), go({ view: 'home' }))}><${Icon} name="skip-forward" size=${16} />דילוג על השלב</button>`}${!EMBED && html`<${ViewToggle} view=${shellView} onChange=${onViewChange} class="max-md:hidden" />`}${devBtn}${ex && html`<${ExplainButton} />`}`}
     onHome=${() => go({ view: 'home' })}
   />`;
   const bottom = screen === 'done'
@@ -272,7 +284,8 @@ function App({ view: shellView, onViewChange }) {
         status=${html`<${Status} reason=${reason} save=${save} hint=${hint} />`}
         primary=${html`<${PrimaryButton} label=${main.label} check=${main.check} disabled=${!!reason} onClick=${main.go} />`}
       />`;
-  const line = (weekMode && SHARK_WEEK[screen]) || SHARK_LINE[screen];
+  const line = (weekMode && SHARK_WEEK[screen]) || SHARK_LINE[format || screen];
+  const explainHere = explain.screen === screen && !!ex;
   return shell(html`${top}
     ${settings && html`<div class="no-print flex shrink-0 flex-wrap items-center justify-center gap-x-4 gap-y-1 border-b border-line bg-brand-50 px-4 py-2 text-center text-[14px] font-bold text-brand-600">
       <span>הגדרות התוכן: ערוצים, עיצוב ופלייר. השינויים נכנסים לשבוע ${cfg.week} ולשבועות הבאים</span>
@@ -280,7 +293,7 @@ function App({ view: shellView, onViewChange }) {
     </div>`}
     <main class="thin-scroll relative min-h-0 flex-1 overflow-y-auto">
       ${body}
-      ${line && html`<${PartnerBubble} message=${line} unread=${unread} onRead=${() => setUnread(false)} />`}
+      ${(line || explainHere) && html`<${PartnerBubble} key=${screen} message=${line || ''} unread=${unread} onRead=${() => setUnread(false)} openKey=${explainHere ? explain.n : 0} body=${explainHere && html`<${SharkTalk} key=${ex.title} ex=${ex} />`} onClose=${line ? null : () => setExplain((x) => ({ ...x, screen: null }))} />`}
     </main>
     ${bottom}
     ${confirm && html`<${ConfirmAll} cfg=${cfg} setCfg=${setCfg} flags=${flags} notify=${notify} onClose=${() => setConfirm(false)} />`}`);
