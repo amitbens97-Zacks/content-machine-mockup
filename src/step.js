@@ -113,17 +113,12 @@ export function ChannelScreen({ cfg, setCfg, flags, notify }) {
   const on = cfg.channels;
   const flip = (id) => setCfg({ channels: on.includes(id) ? on.filter((x) => x !== id) : [...on, id] });
   const rec = flags.b2b ? ['li', 'fb'] : ['ig', 'fb'];
-  const sub = {
-    ig: 'פוסט, קרוסלה ורילס. מתזמנים ומפרסמים מכאן',
-    fb: 'לעמוד העסקי. לקבוצות: טקסט להעתקה',
-    li: 'טקסט להעתקה וקבצים. אין פרסום ישיר',
-  };
   const anyMeta = on.includes('ig') || on.includes('fb');
   return html`<div class="mx-auto max-w-[1120px] px-4 py-4 md:px-8 md:py-5">
-    <${StepHeading} n=${partNo('channel')} eyebrow=${partLabel('channel')} title=${['איפה ', 'מפרסמים', '']} sub=${`בוחרים ערוצים, ואז איך הפריטים יוצאים: לבד בזמן שנקבע, או ש${g('אתה מפרסם', 'את מפרסמת')} בעצמך.`} />
+    <${StepHeading} n=${partNo('channel')} eyebrow=${partLabel('channel')} title=${['איפה ', 'מפרסמים', '']} />
     <div class="flex flex-col gap-3">
       <section class="fb-panel !p-4">
-        <${SubStep} n="1" class="!mb-2" aside=${html`<p class="flex items-center gap-2 rounded-xl bg-brand-50 px-2.5 py-1 text-[14px]"><${SharkAvatar} size=${24} /><span class="min-w-0">לפי <b>צייד הלקוחות</b> (שלב 4): ${flags.b2b ? 'הקהל שלך הוא עסקים.' : `הקהל שלך ב${USER.where}.`} ההמלצה: <b>${rec.map((id) => PLATFORMS.find((x) => x.id === id).label).join(' ו')}</b>.</span></p>`}>איפה הקהל שלך<//>
+        <${SubStep} n="1" class="!mb-2">איפה הקהל שלך<//>
         <ul class="grid gap-2 sm:grid-cols-3">
           ${PLATFORMS.map((pl) => {
             const checked = on.includes(pl.id);
@@ -131,7 +126,7 @@ export function ChannelScreen({ cfg, setCfg, flags, notify }) {
               <label class=${cx('flex h-full cursor-pointer items-center gap-2.5 rounded-xl border-[1.5px] bg-white px-3 py-2', checked ? 'border-brand-600 bg-brand-50' : 'border-line hover:border-brand-300')}>
                 <input type="checkbox" class="h-5 w-5 shrink-0 accent-brand-600" checked=${checked} onChange=${() => flip(pl.id)} />
                 <span class="text-brand-600"><${Icon} name=${pl.icon} size=${19} /></span>
-                <span class="min-w-0"><b class="flex flex-wrap items-center gap-1.5 text-[15px]">${pl.label}${rec.includes(pl.id) && html`<${Tag} tone="blue">מומלץ<//>`}</b><small class="block text-[13px] leading-snug text-muted">${sub[pl.id]}</small></span>
+                <span class="min-w-0"><b class="flex flex-wrap items-center gap-1.5 text-[15px]">${pl.label}${rec.includes(pl.id) && html`<${Tag} tone="blue">מומלץ<//>`}</b></span>
               </label>
             </li>`;
           })}
@@ -140,7 +135,7 @@ export function ChannelScreen({ cfg, setCfg, flags, notify }) {
       <section class=${cx('fb-panel !p-4', !anyMeta && 'opacity-60')}>
         <${SubStep} n="2" class="!mb-2">איך מפרסמים<//>
         ${!anyMeta
-          ? html`<p class="text-[14px] text-muted">לינקדאין בלבד: כל פריט מגיע עם טקסט להעתקה, קבצים ותזכורת ביומן.</p>`
+          ? html`<p class="text-[14px] text-muted">לינקדאין: להעתקה ולהורדה</p>`
           : cfg.connect === 'meta'
             ? html`<div class="rise">
                 <ul class="mb-2 flex flex-col gap-2">
@@ -151,19 +146,19 @@ export function ChannelScreen({ cfg, setCfg, flags, notify }) {
                 <button type="button" class="text-[14px] font-bold text-brand-600 underline underline-offset-2 cursor-pointer" onClick=${() => (setCfg({ connect: null, sched: Object.fromEntries(Object.entries(cfg.sched).filter(([, v]) => v?.status !== 'scheduled')) }), notify('החיבור נותק. הפוסטים שתוזמנו בוטלו', 'unplug'))}>ניתוק</button>
               </div>`
             : html`<div class="grid gap-2 sm:grid-cols-2">
-                <button type="button" class=${cx('lp-option !items-start', cfg.connect === 'meta' && '!border-brand-600 !bg-brand-50')} onClick=${() => setMeta(true)}>
-                  <span class="mt-0.5 text-brand-600"><${Icon} name="plug-zap" size=${19} /></span>
-                  <span class="min-w-0"><b class="flex flex-wrap items-center gap-1.5 text-[15px]">לחבר את אינסטגרם ופייסבוק<${Tag} tone="blue">מומלץ<//></b><small class="block text-[13px] leading-snug text-muted">פעם אחת דרך Meta, וכל פריט שמאשרים יוצא לבד בזמן שנקבע</small></span>
+                <button type="button" class=${cx('lp-option !items-center', cfg.connect === 'meta' && '!border-brand-600 !bg-brand-50')} onClick=${() => setMeta(true)}>
+                  <span class="text-brand-600"><${Icon} name="plug-zap" size=${19} /></span>
+                  <span class="min-w-0"><b class="flex flex-wrap items-center gap-1.5 text-[15px]">לחבר את אינסטגרם ופייסבוק<${Tag} tone="blue">מומלץ<//></b></span>
                 </button>
-                <button type="button" class=${cx('lp-option !items-start', cfg.connect === 'manual' && '!border-brand-600 !bg-brand-50')} onClick=${() => setCfg({ connect: 'manual' })}>
-                  <span class="mt-0.5 text-brand-600"><${Icon} name="hand" size=${19} /></span>
-                  <span class="min-w-0"><b class="block text-[15px]">אפרסם בעצמי</b><small class="block text-[13px] leading-snug text-muted">טקסט להעתקה, קבצים ותזכורת ביומן. אפשר לחבר בכל רגע</small></span>
+                <button type="button" class=${cx('lp-option !items-center', cfg.connect === 'manual' && '!border-brand-600 !bg-brand-50')} onClick=${() => setCfg({ connect: 'manual' })}>
+                  <span class="text-brand-600"><${Icon} name="hand" size=${19} /></span>
+                  <span class="min-w-0"><b class="block text-[15px]">אפרסם בעצמי</b></span>
                 </button>
               </div>`}
         ${on.includes('fb') &&
-        html`<label class="mt-3 flex cursor-pointer items-start gap-2.5 border-t border-line pt-3 text-[15px]">
-          <input type="checkbox" class="mt-0.5 h-5 w-5 shrink-0 accent-brand-600" checked=${cfg.fbGroups} onChange=${(e) => setCfg({ fbGroups: e.target.checked })} />
-          <span><b>גם לקבוצות בפייסבוק</b><small class="block text-[13px] leading-snug text-muted">פייסבוק לא מאפשר לפרסם בקבוצות ממערכת חיצונית, אז ${g('תקבל', 'תקבלי')} טקסט להעתקה ותזכורת.</small></span>
+        html`<label class="mt-3 flex cursor-pointer items-center gap-2.5 border-t border-line pt-3 text-[15px]">
+          <input type="checkbox" class="h-5 w-5 shrink-0 accent-brand-600" checked=${cfg.fbGroups} onChange=${(e) => setCfg({ fbGroups: e.target.checked })} />
+          <span><b>גם לקבוצות בפייסבוק</b></span>
         </label>`}
       </section>
     </div>
