@@ -6,7 +6,7 @@
 import { html, useState, useEffect, useRef, Icon, PencilCheck, PencilLine, cx, confetti, money } from './lib.js';
 import { Button, Note, StepHeading, SharkAvatar, SubStep } from './components.js';
 import { Chips, inputCls, Tag, TextSize, SIZE } from './ui.js';
-import { USER, BRAND, META, PAGE_LINK, PLATFORMS, STYLES, TEMPLATES, RECOMMENDED_TEMPLATE, TYPES, FORMATS, TOPICS, TOPIC_CHOICES, TOPIC_WHY, LAST_WEEK_STATS, OFFER, PARTS, PART_HINT, MAX_WEEKS, partLabel, partNo, weekDays, weekRange, MESSAGE_LINES, BIOS, BIO_PARTS, BIO_MAX, WORDS, DESIGN, g } from './data.js';
+import { USER, BRAND, META, PAGE_LINK, PLATFORMS, STYLES, TEMPLATES, RECOMMENDED_TEMPLATE, TYPES, FORMATS, TOPICS, TOPIC_CHOICES, TOPIC_WHY, LAST_WEEK_STATS, OFFER, PARTS, PART_HINT, MAX_WEEKS, partLabel, partNo, weekDays, weekRange, MESSAGE_LINES, BIOS, BIO_PARTS, BIO_MAX, WORDS, DESIGN, g, NO_OFFER_SUB } from './data.js';
 import { Canvas, Slide, SLIDE_LOOK, SLIDE_ALIGN, ReelFrame, ReelCover, Flyer, PostImage, POST_LAYOUTS, POST_LOOK, LAYOUTS, FLYER_FONTS, FLYER_BG, FLYER_SIZES, FLYER_POS, FLYER_LOOK, sizePct, palette } from './art.js';
 import { words, LIMITS, topicOf, checkText, postVersions, postQuote, CHANGES, changeOptions, carouselSlides, slideFields, reelScript, scriptSec, capAt, fmtSec } from './content.js';
 import { MetaSheet } from './publish.js';
@@ -790,7 +790,7 @@ export function ItemScreen({ cfg, setCfg, flags, notify, n }) {
 
 export function flyerOffer(cfg, flags) {
   const e = cfg.flyer.edits || {};
-  const base = flags.noOffer ? { ...OFFER, title: MESSAGE_LINES[0].text, sub: 'טיפול CBT לחרדה, למבוגרים ולנוער', price: '' } : OFFER;
+  const base = flags.noOffer ? { ...OFFER, title: MESSAGE_LINES[0].text, sub: NO_OFFER_SUB, price: '' } : OFFER;
   return { ...base, ...e, points: base.points.map((x, i) => e.points?.[i] ?? x) };
 }
 

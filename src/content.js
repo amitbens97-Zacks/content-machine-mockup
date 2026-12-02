@@ -2,7 +2,7 @@
 // the shapes of a post, a carousel and a reel, the word limits, and the checks that run
 // on every text before the user sees it. In production the model writes the words; the
 // shapes, the limits and the checks are code, the same as here.
-import { TOPICS, USER, g, postLink } from './data.js';
+import { TOPICS, USER, g, postLink, PERSONAL_LINES, STORY_OPENER } from './data.js';
 
 export const words = (s) => (s || '').trim().split(/\s+/).filter(Boolean).length;
 
@@ -67,14 +67,7 @@ export const CHANGES = [
   { id: 'personal', label: 'יותר אישי' },
   { id: 'ending', label: 'סיום אחר' },
 ];
-const PERSONAL = () => [
-  'אני רואה את זה כמעט כל שבוע בקליניקה.',
-  'זו אחת השאלות ששואלים אותי הכי הרבה.',
-  g('כשהתחלתי לעבוד עם חרדה, הופתעתי כמה זה נפוץ.', 'כשהתחלתי לעבוד עם חרדה, הופתעתי כמה זה נפוץ.'),
-  g('גם אני מכיר את זה, לא רק מהקליניקה.', 'גם אני מכירה את זה, לא רק מהקליניקה.'),
-  'אחרי 8 שנים בתחום, זה עדיין הדבר שהכי חשוב לי שתדעו.',
-  g('אני כותב את זה כי זה עולה כמעט בכל פגישה ראשונה.', 'אני כותבת את זה כי זה עולה כמעט בכל פגישה ראשונה.'),
-];
+const PERSONAL = PERSONAL_LINES;
 const ENDINGS = (t) => [
   t.question,
   'ספרו לי בתגובות, אני קורא כל אחת.',
@@ -127,7 +120,7 @@ export function changeOptions(kind, text, t, round = 0) {
 // ---------- carousel: 5 to 7 slides, 1080x1350 ----------
 // cover (the pain), one idea per slide, a summary of 2-4 points, CTA with a save line.
 export function carouselSlides(t) {
-  const opener = { value: 'טיפ לשבוע', story: 'מהקליניקה', offer: USER.business }[t.type];
+  const opener = { value: 'טיפ לשבוע', story: STORY_OPENER, offer: USER.business }[t.type];
   const slides = [{ kind: 'cover', title: t.hooks[0], sub: t.type === 'offer' ? t.sub : `${t.pain}?`, opener, swipe: 'החליקו לצד' }];
   if (t.type === 'offer') {
     t.points.forEach((p, i) => slides.push({ kind: 'content', n: i + 1, title: p, body: '' }));

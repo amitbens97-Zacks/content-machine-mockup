@@ -1,7 +1,7 @@
 // All the mockup's data in one object, kept per browser tab and per demo user.
-import { GENDER, START_PLAN } from './data.js';
+import { GENDER, START_PLAN, DEMO, RECOMMENDED_TEMPLATE, TEMPLATES } from './data.js';
 
-const STORE = `flowbiz-cm-state-v1-${GENDER}`;
+const STORE = `flowbiz-cm-state-v1-${GENDER}${DEMO ? `-${DEMO}` : ''}`;
 
 export function freshState() {
   return {
@@ -14,8 +14,8 @@ export function freshState() {
       channels: ['ig', 'fb'],
       connect: null, // 'meta' after the Meta sheet, 'manual' for "אפרסם בעצמי"
       fbGroups: true, // the audience is also in Facebook groups: copy and remind, no direct post
-      style: 'soft',
-      template: 't1',
+      style: TEMPLATES.find((t) => t.id === RECOMMENDED_TEMPLATE).style,
+      template: RECOMMENDED_TEMPLATE,
       colors: 'brand', // 'brand' = the logo colors, 'own' = the template's palette
       photo: 'landing', // 'landing' = the photo from step 9, 'upload' = a new one
       voice: '',

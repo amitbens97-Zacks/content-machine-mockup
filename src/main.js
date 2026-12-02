@@ -7,7 +7,7 @@
 // the topics, the 3 items and the week plan (2 parts).
 import { html, render, useState, useEffect, useRef, Icon } from './lib.js';
 import { Logo, PartnerBubble, Progress, TopBar, BottomBar, Status, PrimaryButton, Button, Toast } from './components.js';
-import { STEP, ITEM_SCREENS, SCREEN_NAME, START_PLAN, NEXT_PLANS, MAX_WEEKS, flowOf, setWeekNo, g } from './data.js';
+import { STEP, ITEM_SCREENS, SCREEN_NAME, START_PLAN, NEXT_PLANS, MAX_WEEKS, flowOf, setWeekNo, g, LOOK_LINE, DEMO } from './data.js';
 import { loadState, saveState, freshState } from './state.js';
 import { Opening, ChannelScreen, LookScreen, TopicsScreen, ItemScreen, FlyerScreen, Done, itemState } from './step.js';
 import { WeekScreen, GrowthSheet, ConfirmAll, targetsOf } from './publish.js';
@@ -31,7 +31,7 @@ function startRoute() {
 const SHARK_LINE = {
   opening: 'כל מה שבנית עד עכשיו נכנס לכאן: הכאבים של הלקוחות, המסר וההצעה. מכאן זה הופך לתוכן.',
   channel: 'עדיף ערוץ אחד או שניים שמפרסמים בהם כל שבוע, מחמישה שמפרסמים בהם פעם בחודש.',
-  look: 'בחרתי מראש את התבנית שנבנתה לטיפול רגשי. אפשר להחליף, וכל התוכן מתעדכן.',
+  look: LOOK_LINE,
   topics: 'שניים לערך ואחד להצעה, כל אחד מכאב שכתבת בתיק הלקוח. אם משהו לא יושב לך, "רעיון אחר".',
   // The item screens speak by the item's format (post, carousel, reel), not by its number.
   post: g('כדאי לקרוא כל פוסט פעם אחת בקול. אם זה לא נשמע כמוך, תבקש ממני לשנות.', 'כדאי לקרוא כל פוסט פעם אחת בקול. אם זה לא נשמע כמוך, תבקשי ממני לשנות.'),
@@ -78,6 +78,7 @@ function App({ view: shellView, onViewChange }) {
     if (route.view === 'step') q.set('screen', route.screen);
     if (EMBED) q.set('embed', '1');
     if (params.get('user')) q.set('user', params.get('user'));
+    if (DEMO) q.set('demo', DEMO);
     history.replaceState(null, '', `${location.pathname}?${q}`);
     setUnread(true);
     document.querySelector('main')?.scrollTo(0, 0);

@@ -9,6 +9,9 @@
 //   the user's photo                         -> uploaded in "דף נחיתה" (9), or here
 // The mockup's "today" is fixed: Sunday 8.11.2026, 10:12.
 
+// ?demo=football swaps this file for data-football.js (see index.html).
+export const DEMO = null;
+
 export const PARTNER = { name: 'הכריש', role: 'השותף העסקי' };
 // The shark by area (journey doc, chapter 4 ד): writing and design in this step.
 export const WORDS = 'כריש המילים';
@@ -143,6 +146,20 @@ export const TEMPLATES = [
   { id: 't7', n: 7, name: 'ירח', mood: 'רוחני ומדיטטיבי', forWho: 'מיינדפולנס', style: 'spirit', decor: 'moon', font: 'Varela Round', dark: true, own: { bg: '#18233f', ink: '#eef1fb', a: '#f2d48b', b: '#7f8fd6' } },
 ];
 export const RECOMMENDED_TEMPLATE = 't1';
+// Why the shark picked that template (the look screen and its "?").
+export const TEMPLATE_WHY = ['למה דווקא מרווה?', 'היא נבנתה לטיפול רגשי, רכה וחמה, וזה התחום שלך. אפשר להחליף, וכל התוכן מתעדכן.'];
+export const LOOK_LINE = 'בחרתי מראש את התבנית שנבנתה לטיפול רגשי. אפשר להחליף, וכל התוכן מתעדכן.';
+// Lines for "יותר אישי", the carousel opener of a story item, and the flyer's line when there is no offer.
+export const PERSONAL_LINES = () => [
+  'אני רואה את זה כמעט כל שבוע בקליניקה.',
+  'זו אחת השאלות ששואלים אותי הכי הרבה.',
+  g('כשהתחלתי לעבוד עם חרדה, הופתעתי כמה זה נפוץ.', 'כשהתחלתי לעבוד עם חרדה, הופתעתי כמה זה נפוץ.'),
+  g('גם אני מכיר את זה, לא רק מהקליניקה.', 'גם אני מכירה את זה, לא רק מהקליניקה.'),
+  'אחרי 8 שנים בתחום, זה עדיין הדבר שהכי חשוב לי שתדעו.',
+  g('אני כותב את זה כי זה עולה כמעט בכל פגישה ראשונה.', 'אני כותבת את זה כי זה עולה כמעט בכל פגישה ראשונה.'),
+];
+export const STORY_OPENER = 'מהקליניקה';
+export const NO_OFFER_SUB = 'טיפול CBT לחרדה, למבוגרים ולנוער';
 
 // ---------- The week ----------
 export const WEEK = [

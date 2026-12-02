@@ -8,7 +8,7 @@
 // give value before you ask, one platform done well before more, consistency over bursts,
 // do more of what worked, the hook decides whether anyone reads on.
 import { html, useState, useRef, useEffect, Icon, cx } from './lib.js';
-import { g } from './data.js';
+import { g, TEMPLATE_WHY } from './data.js';
 
 const WEEK_TOPICS = {
   title: 'הנושאים לשבוע',
@@ -51,7 +51,7 @@ export const EXPLAIN = {
     see: 'סגנון, ואז תבנית מתוך 10. התבנית מוצגת בשם העסק שלך, כפוסט, כקרוסלה וכרילס, בצבעים מהלוגו.',
     why: 'כשכל פריט נראה אותו דבר, מזהים אותך בפיד עוד לפני שקוראים את השם.',
     qa: [
-      ['למה דווקא מרווה?', 'היא נבנתה לטיפול רגשי, רכה וחמה, וזה התחום שלך. אפשר להחליף, וכל התוכן מתעדכן.'],
+      TEMPLATE_WHY,
       ['למה הצבעים מהלוגו?', 'כדי שהתוכן ייראה כמו העסק. אם טקסט לא קריא על הצבע, אני מחליף אותו לכהה או ללבן.'],
     ],
   },
