@@ -1,7 +1,7 @@
 // ?demo=football: the demo user shared by all the mockups (Meetings_Summary/football-demo/persona.md).
 // index.html maps ./data.js to this file; everything not set here comes from the base data.
 // The pains are the client file's (step 4), the offer is "השחקן הבא" from step 8 at 2,700 ₪,
-// and the link is the offer page from step 9 (beitakadima.flowbiz.co.il/hashahkan-haba).
+// and the link is the offer page from step 9 (numberone.flowbiz.co.il/hashahkan-haba).
 export * from './data.js?base=1';
 
 export const DEMO = 'football';
@@ -16,9 +16,10 @@ export const USER = {
   gender: 'm',
   firstName: 'יואב',
   fullName: 'יואב רז',
-  slug: 'beitakadima',
+  slug: 'numberone',
   photo: PHOTO('photo-1507003211169-0a1dd7228f2d'),
-  business: 'בעיטה קדימה',
+  business: 'נאמבר וואן',
+  slogan: 'הופכים כישרון ליכולת',
   kind: 'מאמן כדורגל לילדים',
   role: 'מאמן כדורגל מוסמך (וינגייט)',
   advantage: '8 שנים בליגה הלאומית, 6 שנים מאמן במחלקת נוער',
@@ -33,19 +34,19 @@ const ROOT = 'flowbiz.co.il';
 export const PAGE_LINK = `${USER.slug}.${ROOT}/hashahkan-haba`;
 export const postLink = (itemId) => `${PAGE_LINK}?src=post-${itemId}`;
 
-// From "שם ולוגו": pitch green, yellow, navy.
+// From "שם ולוגו": the logo (two players and a ball) and its colors: navy, red, blue.
 export const BRAND = {
-  logo: 'assets/brand/logo-football.svg',
-  primary: '#1f7a4d',
-  accent: '#f2c14e',
-  dark: '#0f2a44',
-  light: '#eef6f0',
-  swatches: ['#1f7a4d', '#f2c14e', '#0f2a44', '#8cc7a5', '#3c9a6a'],
+  logo: 'assets/brand/logo-football.png',
+  primary: '#2f346f',
+  accent: '#b73833',
+  dark: '#1d2150',
+  light: '#eef0f7',
+  swatches: ['#2f346f', '#b73833', '#3f5792', '#1d2150', '#c9d0e6'],
 };
 
 export const META = {
-  ig: { handle: 'beita.kadima', kind: 'חשבון מקצועי', followers: 287 },
-  fb: { page: 'בעיטה קדימה · אימוני כדורגל לילדים', likes: 154 },
+  ig: { handle: 'numberone.coach', kind: 'חשבון מקצועי', followers: 287 },
+  fb: { page: 'נאמבר וואן · אימוני כדורגל לילדים', likes: 154 },
 };
 
 export const RECOMMENDED_TEMPLATE = 't9';
@@ -116,7 +117,7 @@ export const TOPICS = {
   },
   o1: {
     type: 'offer', title: 'השחקן הבא: 12 שבועות לשחקני נוער', pain: 'לראות אותו יושב על הספסל כל שבת',
-    hooks: ['12 שבועות, מהספסל להרכב', 'רוצים לראות אותו עולה למגרש בביטחון?', 'אימון אישי בכל שבוע, ותוכנית כתובה רק בשבילו'],
+    hooks: ['12 שבועות: הופכים כישרון ליכולת', 'רוצים לראות אותו עולה למגרש בביטחון?', 'אימון אישי בכל שבוע, ותוכנית כתובה רק בשבילו'],
     sub: 'אימון אישי בכל שבוע, ותוכנית כתובה לפי העמדה שלו',
     insight: 'אימון אישי בכל שבוע, ותוכנית כתובה לפי העמדה שלו.',
     reason: '',
@@ -171,7 +172,7 @@ export const TOPIC_WHY = {
 
 // The offer from step 8, for the flyer.
 export const OFFER = {
-  title: 'מהספסל להרכב',
+  title: 'הופכים כישרון ליכולת',
   sub: 'השחקן הבא: 12 שבועות לשחקני נוער',
   points: ['אימון אישי בכל שבוע, ותוכנית כתובה', '15 דקות תרגול בבית', 'דו"ח להורים כל 4 שבועות'],
   price: '2,700 ₪',
@@ -186,7 +187,7 @@ export const MESSAGE_LINES = [
 ];
 
 export const BIOS = [
-  ['מהספסל להרכב, בביטחון', 'השחקן הבא: 12 שבועות של אימון אישי', 'ליגה לאומית · 6 שנים מאמן נוער', 'לאימון היכרות, בקישור ↓'],
+  ['הופכים כישרון ליכולת', 'השחקן הבא: 12 שבועות של אימון אישי', 'ליגה לאומית · 6 שנים מאמן נוער', 'לאימון היכרות, בקישור ↓'],
   ['לעלות למגרש בביטחון בכל שבת', 'אימוני כדורגל אישיים לבני 9-13', 'מאמן מוסמך · 6 שנים במחלקת נוער', 'לבדיקת יכולות ראשונה, בקישור ↓'],
   ['טכניקה, החלטה, ביטחון', 'אימון אישי וקבוצות קטנות, רמת השרון והסביבה', '8 שנים בליגה הלאומית', 'לאימון היכרות של 45 דקות ↓'],
 ];
